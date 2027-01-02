@@ -46,6 +46,11 @@ $if macos || linux {
 	}
 }
 
+$if windows {
+	// libgc uses VirtualAlloc and VirtualFree there, so it needs no USE_MMAP.
+	#flag -DUSE_MUNMAP=1
+}
+
 $if !no_gc_threads ? {
 	#flag -DGC_THREADS=1
 	$if !no_gc_thread_local_alloc ? {

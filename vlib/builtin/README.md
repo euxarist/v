@@ -84,10 +84,10 @@ If a nonempty `rep` is absent, the source string is returned unchanged.
 
 ### Returning unused GC pages
 
-On macOS and Linux, the bundled Boehm collector built from source (including `-prod` builds)
-can return unused heap pages to the operating system. `gc_heap_usage().unmapped_bytes` reports
-the unmapped space. Collection still requires allocations or an explicit `gc_collect()` call;
-an idle application does not collect automatically.
+On macOS, Linux and Windows, the bundled Boehm collector built from source (including `-prod`
+builds) can return unused heap pages to the operating system. `gc_heap_usage().unmapped_bytes`
+reports the unmapped space. Collection still requires allocations or an explicit `gc_collect()`
+call; an idle application does not collect automatically.
 
 Set `GC_UNMAP_THRESHOLD` before starting the program to tune the number of collections before
 unused pages are unmapped. `GC_FORCE_UNMAP_ON_GCOLLECT=1` requests unmapping during explicit
